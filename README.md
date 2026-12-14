@@ -1,6 +1,6 @@
 # Brel Home Hub
 
-Stores Brel
+Control your Brel blinds from Gladys Assistant, locally, through the Brel Home Hub.
 
 _Intégration Brel Home Hub pour Gladys Assistant._
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3b5c"/>
+      <stop offset="1" stop-color="#0f2236"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- window frame -->
+  <rect x="470" y="70" width="260" height="300" rx="10" fill="#e8eef4"/>
+  <rect x="486" y="86" width="228" height="268" fill="#7fb6e6"/>
+  <!-- blind slats, half lowered -->
+  <g fill="#f4b942">
+    <rect x="486" y="86" width="228" height="22" rx="3"/>
+    <rect x="486" y="112" width="228" height="22" rx="3"/>
+    <rect x="486" y="138" width="228" height="22" rx="3"/>
+    <rect x="486" y="164" width="228" height="22" rx="3"/>
+    <rect x="486" y="190" width="228" height="22" rx="3"/>
+  </g>
+  <rect x="595" y="212" width="6" height="40" fill="#f4b942"/>
+  <circle cx="598" cy="258" r="8" fill="#f4b942"/>
+  <rect x="456" y="366" width="288" height="14" rx="5" fill="#cfd9e3"/>
+  <!-- hub waves -->
+  <g fill="none" stroke="#7fb6e6" stroke-width="8" stroke-linecap="round">
+    <path d="M 120 440 q 40 -40 80 0"/>
+    <path d="M 100 420 q 60 -66 120 0"/>
+  </g>
+  <circle cx="160" cy="456" r="10" fill="#f4b942"/>
+  <text x="60" y="190" font-family="Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#ffffff">Brel</text>
+  <text x="60" y="270" font-family="Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#f4b942">Home Hub</text>
+  <text x="62" y="320" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#cfd9e3">Gladys Assistant</text>
+</svg>

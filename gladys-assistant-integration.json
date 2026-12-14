@@ -3,147 +3,233 @@
   "type": "device",
   "name": "Brel Home Hub",
   "description": {
-    "en": "Stores Brel",
-    "fr": "Intégration Brel Home Hub pour Gladys Assistant.",
-    "de": "Brel Home Hub-Integration für Gladys Assistant.",
-    "es": "Integración de Brel Home Hub para Gladys Assistant."
+    "en": "Control your Brel blinds locally through the Brel Home Hub",
+    "fr": "Pilotez vos stores Brel en local via le Brel Home Hub",
+    "de": "Brel-Rollläden lokal über den Brel Home Hub steuern",
+    "es": "Controla tus persianas Brel en local con el Brel Home Hub"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-brel-home-hub:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-brel-home-hub/main/cover.png",
-  "categories": ["lighting"],
-  "transports": ["local", "cloud"],
+  "categories": ["appliances"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the IP address of your Brel Home Hub and the 16-character key shown in the Brel Home app (Settings, About). Gladys and the hub must be on the same network: nothing goes through the cloud.",
+        "fr": "Indiquez l'adresse IP de votre Brel Home Hub et la clé de 16 caractères affichée dans l'application Brel Home (Réglages, À propos). Gladys et le hub doivent être sur le même réseau : rien ne passe par le cloud.",
+        "de": "Geben Sie die IP-Adresse Ihres Brel Home Hub und den 16-stelligen Schlüssel aus der Brel Home App ein (Einstellungen, Info). Gladys und der Hub müssen im selben Netzwerk sein: nichts läuft über die Cloud.",
+        "es": "Introduzca la dirección IP de su Brel Home Hub y la clave de 16 caracteres que muestra la app Brel Home (Ajustes, Acerca de). Gladys y el hub deben estar en la misma red: nada pasa por la nube."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "bridge_host",
+      "type": "string",
+      "label": {
+        "en": "Hub IP address",
+        "fr": "Adresse IP du hub",
+        "de": "IP-Adresse des Hubs",
+        "es": "Dirección IP del hub"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Local address of the Brel Home Hub.",
+        "fr": "Adresse locale du Brel Home Hub.",
+        "de": "Lokale Adresse des Brel Home Hub.",
+        "es": "Dirección local del Brel Home Hub."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "bridge_key",
+      "type": "secret",
+      "label": {
+        "en": "Hub key",
+        "fr": "Clé du hub",
+        "de": "Hub-Schlüssel",
+        "es": "Clave del hub"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "The 16-character key of the Brel Home app.",
+        "fr": "La clé de 16 caractères de l'application Brel Home.",
+        "de": "Der 16-stellige Schlüssel der Brel Home App.",
+        "es": "La clave de 16 caracteres de la app Brel Home."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the blinds are read, in seconds (one minute minimum). Moves made elsewhere are also reported live.",
+        "fr": "Fréquence de lecture des stores, en secondes (une minute minimum). Les mouvements faits ailleurs sont aussi remontés en direct.",
+        "de": "Wie oft die Rollläden gelesen werden, in Sekunden (mindestens eine Minute). Anderswo ausgelöste Bewegungen werden auch live gemeldet.",
+        "es": "Con qué frecuencia se leen las persianas, en segundos (mínimo un minuto). Los movimientos hechos en otro sitio también se notifican en directo."
       },
       "required": false,
       "default": 300,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "battery_low_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für schwache Batterie (%)",
+        "es": "Umbral de batería baja (%)"
+      },
+      "description": {
+        "en": "The \"Battery low\" scene trigger fires when a blind falls to this level.",
+        "fr": "Le déclencheur de scène « Batterie faible » part quand un store descend à ce niveau.",
+        "de": "Der Szenen-Auslöser „Batterie schwach“ wird ausgelöst, wenn ein Rollladen diesen Wert erreicht.",
+        "es": "El disparador de escena «Batería baja» se activa cuando una persiana baja a este nivel."
+      },
+      "required": false,
+      "default": 20,
+      "min": 1,
+      "max": 99
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_bridge",
+      "label": {
+        "en": "Test the hub connection",
+        "fr": "Tester la connexion au hub",
+        "de": "Hub-Verbindung testen",
+        "es": "Probar la conexión con el hub"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "blind_moved",
+      "label": {
+        "en": "Blind moved",
+        "fr": "Store déplacé",
+        "de": "Rollladen bewegt",
+        "es": "Persiana movida"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A blind changed position (remote, app or Gladys).",
+        "fr": "Un store a changé de position (télécommande, appli ou Gladys).",
+        "de": "Ein Rollladen hat seine Position geändert (Fernbedienung, App oder Gladys).",
+        "es": "Una persiana cambió de posición (mando, app o Gladys)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Blind",
+            "fr": "Store",
+            "de": "Rollladen",
+            "es": "Persiana"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "position",
+          "type": "number",
+          "label": {
+            "en": "Position (100 = open)",
+            "fr": "Position (100 = ouvert)",
+            "de": "Position (100 = offen)",
+            "es": "Posición (100 = abierta)"
+          }
+        },
+        {
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "State (open, closed, partial)",
+            "fr": "État (open, closed, partial)",
+            "de": "Zustand (open, closed, partial)",
+            "es": "Estado (open, closed, partial)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_low",
+      "label": {
+        "en": "Battery low",
+        "fr": "Batterie faible",
+        "de": "Batterie schwach",
+        "es": "Batería baja"
+      },
+      "description": {
+        "en": "The battery of a blind fell to the configured threshold.",
+        "fr": "La batterie d'un store est tombée au seuil configuré.",
+        "de": "Die Batterie eines Rollladens hat die eingestellte Schwelle erreicht.",
+        "es": "La batería de una persiana bajó al umbral configurado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Blind",
+            "fr": "Store",
+            "de": "Rollladen",
+            "es": "Persiana"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Batteriestand (%)",
+            "es": "Nivel de batería (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_position",
+      "label": {
+        "en": "Set a blind position",
+        "fr": "Régler la position d'un store",
+        "de": "Position eines Rollladens einstellen",
+        "es": "Ajustar la posición de una persiana"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Move a blind to a position, 100 being fully open.",
+        "fr": "Amène un store à une position, 100 étant ouvert en grand.",
+        "de": "Fährt einen Rollladen auf eine Position, 100 ist ganz offen.",
+        "es": "Lleva una persiana a una posición, 100 es totalmente abierta."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,29 +237,131 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Blind",
+            "fr": "Store",
+            "de": "Rollladen",
+            "es": "Persiana"
+          },
           "required": true
+        },
+        {
+          "key": "position",
+          "type": "number",
+          "label": {
+            "en": "Position (%)",
+            "fr": "Position (%)",
+            "de": "Position (%)",
+            "es": "Posición (%)"
+          },
+          "required": true,
+          "default": 100,
+          "min": 0,
+          "max": 100
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "position",
+          "type": "number",
+          "label": {
+            "en": "Position sent (%)",
+            "fr": "Position envoyée (%)",
+            "de": "Gesendete Position (%)",
+            "es": "Posición enviada (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "all_blinds",
+      "label": {
+        "en": "Command all blinds",
+        "fr": "Commander tous les stores",
+        "de": "Alle Rollläden steuern",
+        "es": "Controlar todas las persianas"
+      },
+      "description": {
+        "en": "Open, close or stop every blind of the hub.",
+        "fr": "Ouvre, ferme ou arrête tous les stores du hub.",
+        "de": "Öffnet, schließt oder stoppt alle Rollläden des Hubs.",
+        "es": "Abre, cierra o detiene todas las persianas del hub."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "command",
+          "type": "select",
+          "required": true,
+          "default": "open",
+          "label": {
+            "en": "Command",
+            "fr": "Commande",
+            "de": "Befehl",
+            "es": "Comando"
+          },
+          "options": [
+            {
+              "value": "open",
+              "label": {
+                "en": "Open",
+                "fr": "Ouvrir",
+                "de": "Öffnen",
+                "es": "Abrir"
+              }
+            },
+            {
+              "value": "close",
+              "label": {
+                "en": "Close",
+                "fr": "Fermer",
+                "de": "Schließen",
+                "es": "Cerrar"
+              }
+            },
+            {
+              "value": "stop",
+              "label": {
+                "en": "Stop",
+                "fr": "Arrêter",
+                "de": "Stoppen",
+                "es": "Detener"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Blinds commanded",
+            "fr": "Stores commandés",
+            "de": "Gesteuerte Rollläden",
+            "es": "Persianas controladas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "blinds_overview",
+      "label": {
+        "en": "Blinds",
+        "fr": "Stores",
+        "de": "Rollläden",
+        "es": "Persianas"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Position of each blind, with open, close and stop buttons.",
+        "fr": "Position de chaque store, avec boutons ouvrir, fermer et arrêter.",
+        "de": "Position jedes Rollladens mit Tasten zum Öffnen, Schließen und Stoppen.",
+        "es": "Posición de cada persiana, con botones de abrir, cerrar y detener."
+      },
+      "icon": "sun",
+      "action_timeout_seconds": 30
     }
   ]
 }
