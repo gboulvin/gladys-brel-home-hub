@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Brel Home Hub integration, created from the Gladys JavaScript template.
+- Local control of Brel blinds through the Brel Home Hub (UDP bridge protocol): discovery, open / close / stop, position, signal quality and battery level, live reports and polling.
+- Scene triggers `blind_moved` and `battery_low`, scene actions `set_position` and `all_blinds`, and the `blinds_overview` dashboard widget.
+- `test_bridge` configuration action, and manifest texts, documentation and cover in English, French, German and Spanish.
+
+### Removed
+
+- The demonstration devices, weather provider, scene entries and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-brel-home-hub/commits/main
